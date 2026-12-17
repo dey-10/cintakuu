@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat kamu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--kopi:#24160f;--coklat:#4a2e1f;--karamel:#c48a54;--susu:#efe1cd}
+*{box-sizing:border-box;margin:0}
+body{background:var(--kopi);color:var(--susu);font:17px/1.75 Karla,sans-serif;min-height:100vh;padding:24px}
+.wrap{max-width:920px;margin:auto;display:grid;gap:40px;align-items:center;min-height:calc(100vh - 48px);grid-template-columns:1fr 1.3fr}
+@media(max-width:700px){.wrap{grid-template-columns:1fr;gap:24px}}
+.piring{width:min(100%,320px);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,var(--karamel) 0 19%,transparent 19.5%),repeating-radial-gradient(circle,#120a07 0 3px,#2d1c13 4px 6px);position:relative;box-shadow:0 30px 60px #0009;animation:putar 6s linear infinite paused}
+.piring::after{content:"untuk kamu";position:absolute;inset:0;display:grid;place-items:center;font:italic 1.2rem "Cormorant Garamond",serif;color:var(--kopi)}
+.main .piring{animation-play-state:running}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.piring{animation:none}}
+h1{font:500 clamp(2.6rem,8vw,4.6rem)/1.05 "Cormorant Garamond",serif;margin-bottom:20px}
+section{display:none}section.on{display:block}
+ul{list-style:none;padding:0}
+li{padding:14px 0}
+.surat{position:relative;background:var(--susu);color:var(--kopi);padding:28px;border-radius:4px 40px 4px 4px;font:italic 1.3rem/1.6 "Cormorant Garamond",serif}
+.surat p+p{margin-top:12px}
+.stiker-love{position:absolute;top:16px;right:20px;width:42px;height:42px;color:var(--karamel);transform:rotate(12deg);pointer-events:none}
+button{font:700 1rem Karla,sans-serif;background:var(--karamel);color:var(--kopi);border:1px solid var(--karamel);border-radius:8px;padding:12px 22px;margin:22px 8px 0 0;cursor:pointer}
+button.alt{background:none;color:var(--susu)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--susu);outline-offset:3px}
+.lagu{text-align:center;font-size:.85rem;margin-top:14px}
+.embed-box{margin-top:14px;border-radius:10px;overflow:hidden;background:#120a07;border:1px solid var(--coklat)}
+.embed-box iframe{display:block;width:100%;aspect-ratio:16/9;height:auto}
+a{color:var(--karamel)}
+video{width:100%;max-height:60vh;background:#000;border-radius:8px}
+.foto{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.foto img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--coklat)}
+.wrap:has(.hal-surat.on){grid-template-columns:minmax(0,1fr);max-width:820px}
+.wrap:has(.hal-surat.on) aside{order:2}
+.wrap:has(.hal-surat.on) .piring{display:none}
+.hal-surat .surat{padding:clamp(22px,6vw,56px);line-height:1.75}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="piring"></div>
+    <p class="lagu"><button id="tombol" class="alt" onclick="togglePutar()">Putar lagu</button></p>
+    <p class="lagu" id="info" role="status"></p>
+    <div class="embed-box">
+      <iframe id="yt-iframe" width="560" height="315" src="https://www.youtube.com/embed/60rlboK94mE?si=3_Tt9ZscosMQ4Ee3&enablejsapi=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="lagu">honeybee, Olivia Rodrigo</p>
+  </aside>
+  <main>
+    <section class="on">
+      <h1>To My BF🤍</h1>
+      <p>Nur Kanzan Mahfian</p>
+      <button onclick="putarLagu();buka(1)">Putar dan buka</button>
+    </section>
+    <section>
+      <h1>Mas Kanzan Sayangg🤍</h1>
+      <ul>
+        <li>"teruntuk cinta hatiku, my man, my favorite person,
+            my 'rumah dalam bentuk manusia'."</li>
+        <li>"dunia ini penuh dengan kebetulan, tapi kebetulan paling bahagia 
+            adalah bertemu lelaki baik sepertimu,semoga rasa sayang mu dan cintamu tidak pernah berubah."</li>
+      </ul>
+      <button onclick="buka(2)">Baca suratnya</button><button class="alt" onclick="buka(0)">Kembali</button>
+    </section>
+    <section class="hal-surat">
+      <div class="surat">
+        <svg class="stiker-love" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <p>Mas Kanzan Sayangg🤍</p>
+        <p>makasih ya cintakuu, makasih udah hadir di hidup aku dan udah jadi seseorang yang selalu berusaha memberikan kebahagiaan buat aku. 
+        makasih untuk semua perhatian, kasih sayang, waktu, dan usaha yang mungkin terkadang nggak selalu aku ungkapin, 
+        tapi semuanya selalu aku hargai. aku bersyukur banget bisa kenal kamu dan punya kesempatan buat jalanin banyak cerita bareng kamu. 
+        maap kalau selama ini aku masih sering bikin kamu kesel, kecewa, atau bahkan capek sama sikap aku. aku juga masih belajar 
+        buat jadi pasangan yang lebih baik buat kamu. semoga kamu selalu bahagia yaa, semoga semua impian kamu satu per satu bisa terwujud.
+        "I'll always be right here for you, and I'm forever proud of how far you've come."
+        jangan pernah ngerasa kalau usaha kamu nggak berarti, karena aku selalu menghargai setiap hal yang kamu lakuin. 
+        sekali lagi makasih ya sayang, tetap jadi cowok hebat yang aku kenal. aku sayang kamuuu banyakk-banyakk
+        loveee uuu sayanggkuuu, cintakuuu, suamikuuu🤍🌷🙆🏻‍♀️</p>
+      </div>
+      <button onclick="buka(3)">Lihat kenangan kita</button><button class="alt" onclick="buka(1)">Kembali</button>
+    </section>
+    <section>
+      <h1>Kita</h1>
+      <video src="asset/cintakuu.mp4" controls playsinline preload="metadata" onplay="jeda()" onpause="lanjut()"></video>
+      <div class="foto">
+        <img src="asset/foto1.jpeg" alt="Foto 1"><img src="asset/foto2.jpeg" alt="Foto 2"><img src="asset/foto3.jpg" alt="Foto 3"><img src="asset/foto4.jpeg" alt="Foto 4">
+      </div>
+      <button class="alt" onclick="document.querySelector('video').pause();buka(2)">Kembali</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const hal=document.querySelectorAll('section');
+function buka(n){hal.forEach((s,i)=>s.classList.toggle('on',i===n));scrollTo(0,0)}
+
+const ytIframe=document.getElementById('yt-iframe');
+const tombol=document.getElementById('tombol');
+const info=document.getElementById('info');
+let sedangPutar=false;
+let tadi=false;
+
+function kirimPerintahYT(func, args=[]){
+  if(!ytIframe || !ytIframe.contentWindow)return;
+  ytIframe.contentWindow.postMessage(JSON.stringify({
+    event:'command',
+    func:func,
+    args:args
+  }),'*');
+}
+
+function putarLagu(){
+  kirimPerintahYT('playVideo');
+  sedangPutar=true;
+  document.body.classList.add('main');
+  tombol.textContent='Jeda lagu';
+  info.textContent='';
+}
+
+function jedaLagu(){
+  kirimPerintahYT('pauseVideo');
+  sedangPutar=false;
+  document.body.classList.remove('main');
+  tombol.textContent='Putar lagu';
+}
+
+function togglePutar(){
+  if(sedangPutar){
+    jedaLagu();
+  }else{
+    putarLagu();
+  }
+}
+
+function jeda(){
+  if(sedangPutar){
+    tadi=true;
+    jedaLagu();
+  }
+}
+
+function lanjut(){
+  if(tadi){
+    tadi=false;
+    putarLagu();
+  }
+}
+</script>
+</body>
+</html>
